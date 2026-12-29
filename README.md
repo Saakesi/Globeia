@@ -1,45 +1,60 @@
 # PaperTrail order tracker
 
-## Run (Node 20+)
+A small app for tracking official-document orders. The operations team can see
+what's late or at risk and move orders along, and customers can check where
+their order is.
+
+I built it with Next.js, TypeScript, Prisma, SQLite and Vitest.
+
+## Running it (Node 20+)
 ```
-npm install
-npm run dev
+npm install     # also sets up and seeds the database
+npm run dev     # http://localhost:3000
 npm test
 ```
-Pages: `/` (operations), `/today`, `/status` (customer).
-"Today" is set in `src/lib/config.ts`.
 
-## Choices
-- The due date does not pause on hold.
-- Delivered orders are never late.
-- PT-1009 has no hold reason: shown as "Reason missing". New holds need one.
-- Emails are trimmed and lowercased.
-- PT-1007 and PT-1008 are both kept and flagged as possible duplicates.
-- `neededBy` doesn't change the due date; an earlier one is flagged.
+Pages: `/` (order list), `/orders/PT-1001` (actions and history),
+`/today` (Today's 10), `/status` (customer check).
+
+"Today" is fixed at 11 January 2027. You can change it in `src/lib/config.ts`.
+
+## Choices I made where things were unclear
+- Being on hold doesn't pause the due date. I didn't want a hold to hide a delay.
+- Delivered orders are never marked late.
+- PT-1009 has no hold reason, so I show "Reason missing". New holds need one.
+- I trim and lowercase emails, so messy input still matches.
+- PT-1007 and PT-1008 look the same. I kept both and flagged them.
+- If a customer needs it before our due date, I flag it but keep the due date.
 - Customers never see hold reasons or staff names.
-- History uses the real clock; due dates use the fixed "today".
 
-## Part 2
-Today's 10 drops delivered orders. Orders not waiting on an authority
-(anything but Submitted) come first, sorted by the earlier of due date and
-needed-by date, then by closeness to delivery. Each pick shows a suggested action.
+## Part 2: Today's 10
+I leave out delivered orders. Then I put orders we can likely act on first
+(I assume submitted ones are waiting on an authority), sort by the earlier of
+due date and needed-by date, and break ties by which is closer to delivery.
 
-It picks badly when a submitted order is badly late and one phone call would
-unblock it: it still ranks below every other open order. It can also rank a
-held order high when the customer hasn't replied and nothing can be done.
+It picks badly when a very late submitted order only needs one phone call,
+because it still ranks below every other open order.
 
-Before building more I'd ask: which stages can your team move today, how long
-does each take, and what matters more, our target or the customer's date?
+Before building more, I'd ask her which stages the team can actually move in a
+day, how long each takes, and whether our target or the customer's date matters
+more.
 
-## New tool
-Prisma. [How you learned it, and one thing that confused you]
+## New tool: SQLite
+I learned it by building this project with it, with help from Claude. What
+confused me at first was that there's no database server to start: the whole
+database is just a file, `prisma/dev.db`.
 
-## AI use
-I used Claude for planning, most of the code and a draft of this README.
-It gave code that clashed with my Next.js Cache Components setting, which I
-turned off. [What you checked yourself]
+## How I used AI
+I used Claude for planning and styling.
+I ran the app and checked the due dates and statuses on the list, and tried
+moving, holding and resuming an order. The first version of the pages didn't
+work with my Next.js Cache Components setting, so I changed the config.
 
-## Gaps and next steps
-No login on operations pages, no rate limit on status lookup, no automated
-API tests. Next I'd add login and API tests.
-Time spent: [your estimate]
+## What's unfinished
+- No login on the operations pages.
+- No rate limit on the customer status check.
+- Tests cover the rules and ranking, not the API routes.
+
+Next I'd add login, then API tests.
+
+Time spent: about 5 hours.
