@@ -1,0 +1,22 @@
+:root { --bg: #eaf4fc; --panel: #fff; --line: #cfe2f3; --ink: #17324d; --blue: #1d6fb8; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 16px; background: var(--bg); color: var(--ink);
+  font-family: system-ui, sans-serif; line-height: 1.5; }
+main { max-width: 1000px; margin: 0 auto; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+h1 { margin: 8px 0 16px; font-size: 1.7rem; }
+h2 { margin-top: 28px; font-size: 1.2rem; }
+a { color: var(--blue); }
+form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+input, select, button { font: inherit; padding: 7px 12px; border-radius: 6px;
+  border: 1px solid var(--line); background: #fff; color: var(--ink); }
+button { background: var(--blue); border-color: var(--blue); color: #fff; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line);
+  white-space: nowrap; }
+th { background: #dcecfa; }
+tbody tr:hover { background: #f4f9fe; }
+li { padding: 6px 0; }
+.LATE { color: #b42318; font-weight: 600; }
+.AT_RISK { color: #95590a; font-weight: 600; }

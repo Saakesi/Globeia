@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Order {
+  reference    String       @id
+  customerName String
+  email        String
+  service      String
+  receivedOn   String       // YYYY-MM-DD
+  stage        String
+  stageSince   String
+  neededBy     String?
+  heldFrom     String?
+  holdReason   String?
+  events       OrderEvent[]
+}
+
+model OrderEvent {
+  id        Int      @id @default(autoincrement())
+  reference String
+  change    String
+  actor     String
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [reference], references: [reference])
+}
