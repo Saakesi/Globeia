@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PaperTrail order tracker
 
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Run (Node 20+)
 ```
+npm install
+npm run dev
+npm test
+```
+Pages: `/` (operations), `/today`, `/status` (customer).
+"Today" is set in `src/lib/config.ts`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Choices
+- The due date does not pause on hold.
+- Delivered orders are never late.
+- PT-1009 has no hold reason: shown as "Reason missing". New holds need one.
+- Emails are trimmed and lowercased.
+- PT-1007 and PT-1008 are both kept and flagged as possible duplicates.
+- `neededBy` doesn't change the due date; an earlier one is flagged.
+- Customers never see hold reasons or staff names.
+- History uses the real clock; due dates use the fixed "today".
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Part 2
+Today's 10 drops delivered orders. Orders not waiting on an authority
+(anything but Submitted) come first, sorted by the earlier of due date and
+needed-by date, then by closeness to delivery. Each pick shows a suggested action.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+It picks badly when a submitted order is badly late and one phone call would
+unblock it: it still ranks below every other open order. It can also rank a
+held order high when the customer hasn't replied and nothing can be done.
 
-## Learn More
+Before building more I'd ask: which stages can your team move today, how long
+does each take, and what matters more, our target or the customer's date?
 
-To learn more about Next.js, take a look at the following resources:
+## New tool
+Prisma. [How you learned it, and one thing that confused you]
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## AI use
+I used Claude for planning, most of the code and a draft of this README.
+It gave code that clashed with my Next.js Cache Components setting, which I
+turned off. [What you checked yourself]
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Gaps and next steps
+No login on operations pages, no rate limit on status lookup, no automated
+API tests. Next I'd add login and API tests.
+Time spent: [your estimate]
