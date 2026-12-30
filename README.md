@@ -1,4 +1,5 @@
 # PaperTrail order tracker
+<img width="1406" height="743" alt="Screenshot 2026-12-30 at 10 17 16 AM" src="https://github.com/user-attachments/assets/cca02485-2d99-4694-b4ee-95d1b67e9077" />
 
 A small app for tracking official-document orders. The operations team can see
 what's late or at risk and move orders along, and customers can check where
