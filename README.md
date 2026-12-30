@@ -40,21 +40,28 @@ day, how long each takes, and whether our target or the customer's date matters
 more.
 
 ## New tool: SQLite
-I learned it by building this project with it, with help from Claude. What
-confused me at first was that there's no database server to start: the whole
-database is just a file, `prisma/dev.db`.
+I learned it by building this project with it. What confused me at first was that there's no database server to start: the whole database is just a file, `prisma/dev.db`. Deleting that file and running `npm install` gives me a fresh copy of the sample data. It also meant that on Render's free hosting, any changes are lost when the server restarts.
 
 ## How I used AI
-I used Claude for planning and styling.
+I used Claude for planning,styling and debugging.
 I ran the app and checked the due dates and statuses on the list, and tried
 moving, holding and resuming an order. The first version of the pages didn't
 work with my Next.js Cache Components setting, so I changed the config.
 
-## What's unfinished
-- No login on the operations pages.
-- No rate limit on the customer status check.
-- Tests cover the rules and ranking, not the API routes.
+## Product decisions I want to highlight
+- A hold doesn't stop the clock, so delays stay visible to the team.
+- An earlier customer "needed by" date is flagged and used to rank Today's 10,
+  without changing our official due date.
+- Possible duplicates are flagged, not deleted, because one customer may really
+  need two copies.
+- Late orders show customers "taking longer than expected" instead of a date
+  that has already passed.
 
+## What I'd add next
+- Login, so only the team can see and change orders, and history uses real accounts.
+- A follow-up date on held and submitted orders, so they don't get forgotten.
+- A rate limit on the customer status page.
+- API tests, and PostgreSQL so hosted data isn't lost on restart.
 Next I'd add login, then API tests.
 
 Time spent: about 5 hours.
